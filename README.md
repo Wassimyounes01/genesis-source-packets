@@ -2,7 +2,7 @@
 
 # Source Packets
 
-Give isolated workers the context they actually need.
+Send an AI assistant **the actual code it needs** when it cannot open your project folder. Source Packets bundles selected text, file names and fingerprints into a prompt you can inspect.
 
 **Node.js 20+ · Built-in modules only · MIT · No daemon or model account required**
 
@@ -10,17 +10,17 @@ Give isolated workers the context they actually need.
 
 ## Why use it
 
-A worker has file paths but cannot access your repository. Supply explicit, bounded excerpts with source hashes and visible gaps.
+### How can an assistant review code it cannot open?
 
-Use it for: **Code review, bug investigation and bounded research that depends on local source.**
+Give the demo just `examples/demo.cjs`. Its output lists one file read, shows the code in `excerpts` and includes that text in `prompt`. An assistant receiving the prompt can discuss the function call without access to your computer.
 
-| A common starting point | This system adds | Why that helps |
-| --- | --- | --- |
-| Implicit assumptions and scattered state | An explicit, bounded input contract | You can inspect what was actually considered |
-| A success flag | A structured result with gaps and failure cases | Missing evidence remains visible |
-| A one-time example | Runnable positive and negative fixtures | You can test the behavior before adopting it |
+- **Ask for a second opinion** — Select a function and its test together. A reviewer can compare expected and actual behavior without needing the entire project.
+- **Check the handoff** — Look for missing, blocked or shortened excerpts before sending the prompt. If the relevant lines are absent, narrow the request or adjust the budget.
 
-This is a small library you integrate into your application. It is useful when this particular control is missing; it does not replace your existing agent, CI or business policy. These are design differences, not benchmark claims of superiority.
+> [!TIP]
+> Run `node examples/demo.cjs`. Compare the `excerpts` entry with the [original source](examples/demo.cjs), then inspect the assembled `prompt`.
+
+Inspect the text for private information before sharing it. Filtering can miss sensitive content, and the tool does not isolate the receiving assistant.
 
 ## Quickstart
 
